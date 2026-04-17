@@ -1,0 +1,14 @@
+flowchart LR
+  developer[Developer] --> github[GitHub Repository]
+  github --> actions[GitHub Actions]
+  actions --> tests[Unit Tests]
+  tests --> docker[Docker Build]
+  docker --> registry[Container Registry]
+  actions --> gitops[GitOps Commit]
+  gitops --> argocd[ArgoCD]
+  argocd --> eks[EKS]
+  registry --> eks
+  eks --> prometheus[Prometheus]
+  eks --> loki[Loki]
+  prometheus --> grafana[Grafana]
+  loki --> grafana

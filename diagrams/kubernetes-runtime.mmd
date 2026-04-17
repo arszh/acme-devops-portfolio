@@ -1,0 +1,23 @@
+flowchart TB
+  subgraph cluster[acme-platform-env EKS]
+    subgraph appns[acme-tickets-env]
+      deploy[Deployment]
+      svc[Service]
+      hpa[HPA]
+      pdb[PDB]
+      deploy --> svc
+      hpa --> deploy
+      pdb --> deploy
+    end
+    subgraph mon[monitoring]
+      prom[Prometheus]
+      graf[Grafana]
+      loki[Loki]
+      promtail[Promtail]
+      prom --> graf
+      loki --> graf
+      promtail --> loki
+    end
+    svc --> prom
+    deploy --> promtail
+  end
